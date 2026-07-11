@@ -45,7 +45,7 @@ public class DriverSetup {
 
 
                         System.out.println("chrome and edge browser are only supported");
-                      //  Assert.fail("Invalid Browser");
+                      // Assert.fail("Invalid Browser");
                         break;
                 }
 
