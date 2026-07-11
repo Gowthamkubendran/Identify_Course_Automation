@@ -6,6 +6,7 @@
 
     <test name="Chrome">
         <parameter name="browser" value="chrome"/>
+        <parameter name="runType" value="remote"/>
         <classes>
             <class name="runners.TestRunner"/>
         </classes>

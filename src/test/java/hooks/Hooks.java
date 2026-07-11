@@ -2,6 +2,7 @@ package hooks;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
@@ -13,7 +14,8 @@ import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import org.testng.Reporter;
-import pageobjects.SearchPage;
+
+
 import utilities.DriverSetup;
 
 
@@ -22,14 +24,19 @@ public class Hooks extends DriverSetup{
 
 
     @Before
-    public void setup() {
+    public void setup() throws MalformedURLException {
 
         String browser = Reporter.getCurrentTestResult()
                 .getTestContext()
                 .getCurrentXmlTest()
                 .getParameter("browser");
 
-        DriverSetup.initializeDriver(browser);
+        String runType = Reporter.getCurrentTestResult()
+                .getTestContext()
+                .getCurrentXmlTest()
+                .getParameter("runType");
+
+        DriverSetup.initializeDriver(browser,runType);
     }
 
 
@@ -45,4 +52,5 @@ public class Hooks extends DriverSetup{
 
     	DriverSetup.getDriver().quit();
     }
+
 }
