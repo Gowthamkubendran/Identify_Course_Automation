@@ -7,16 +7,27 @@ import pageobjects.HomePage;
 import pageobjects.SearchPage;
 import utilities.DriverSetup;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.sql.Driver;
+import java.util.Properties;
 
 public class CourseSearchSteps {
 
     HomePage homePage = new HomePage();
     SearchPage searchPage = new SearchPage();
+    Properties props=new Properties();
+
+
+
 
     @Given("User launches Coursera website")
-    public void user_launches_coursera_website() {
-        DriverSetup.getDriver().get("https://www.coursera.org/");
+    public void user_launches_coursera_website() throws IOException {
+        FileInputStream file=new FileInputStream(".//src/test/resources/config.properties");
+        props.load(file);
+        DriverSetup.getDriver().get(props.getProperty("url"));
         DriverSetup.getDriver().manage().window().maximize();
         System.out.println("Coursera Opened");
     }
